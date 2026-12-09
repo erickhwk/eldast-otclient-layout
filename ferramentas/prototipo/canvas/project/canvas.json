@@ -1,0 +1,334 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "A.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "A · Clássico polido",
+   "w": 2560,
+   "x": 2640,
+   "y": 1500
+  },
+  "Atual_219.dc.html": {
+   "h": 1080,
+   "page": "atual",
+   "title": "21:9 · típica (adaptação ultrawide)",
+   "w": 2560,
+   "x": 2000,
+   "y": 1500
+  },
+  "Atual_Arcos.dc.html": {
+   "h": 1080,
+   "page": "atual",
+   "title": "Opção · 16:9 típica com os arcos ligados",
+   "w": 1920,
+   "x": 0,
+   "y": 1500
+  },
+  "Atual_C169.dc.html": {
+   "h": 1080,
+   "page": "atual",
+   "title": "16:9 · cheia: 2 + 2 colunas",
+   "w": 1920,
+   "x": 2000,
+   "y": 0
+  },
+  "Atual_E169.dc.html": {
+   "h": 1080,
+   "page": "atual",
+   "title": "16:9 · sem nada à esquerda",
+   "w": 1920,
+   "x": 4000,
+   "y": 0
+  },
+  "Atual_T169.dc.html": {
+   "h": 1080,
+   "page": "atual",
+   "title": "16:9 · típica: 1 + 2 colunas",
+   "w": 1920,
+   "x": 0,
+   "y": 0
+  },
+  "B.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "B · Camadas (pedra com grão)",
+   "w": 2560,
+   "x": 2640,
+   "y": 0
+  },
+  "C.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "C · Imersiva",
+   "w": 2560,
+   "x": 0,
+   "y": 1500
+  },
+  "C169.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "16:9 · cheia: 2 + 2 colunas · barras 2/2 · 3 fileiras",
+   "w": 1920,
+   "x": 2000,
+   "y": -3300
+  },
+  "Cheia.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "21:9 · cheia: 2 + 2 colunas · barras 3/3 · 3 fileiras",
+   "w": 2560,
+   "x": 2640,
+   "y": -1700
+  },
+  "E169.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "16:9 · sem nada à esquerda: barras 2/3 · 3 fileiras",
+   "w": 1920,
+   "x": 4000,
+   "y": -3300
+  },
+  "Jan_Grande.dc.html": {
+   "h": 1080,
+   "page": "janelas",
+   "title": "Janela grande · moldura e controles (Options)",
+   "w": 1920,
+   "x": 2000,
+   "y": 0
+  },
+  "Jan_Mini.dc.html": {
+   "h": 1080,
+   "page": "janelas",
+   "title": "Janelinha lateral · anatomia e estados",
+   "w": 1920,
+   "x": 0,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "D · B com as janelas lisas da C",
+   "w": 2560,
+   "x": 0,
+   "y": 0
+  },
+  "Minima.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "21:9 · enxuta: 1 + 2 colunas · 1 fileira",
+   "w": 2560,
+   "x": 5280,
+   "y": -1700
+  },
+  "T169.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "16:9 · típica: 1 + 2 colunas · barras 1/1 · 2 fileiras",
+   "w": 1920,
+   "x": 0,
+   "y": -3300
+  },
+  "Tipica.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "21:9 · típica: 2 + 2 colunas · barras 2/3 · 3 fileiras",
+   "w": 2560,
+   "x": 0,
+   "y": -1700
+  },
+  "VM_arcos.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "Vida e mana · arcos em volta do personagem (com manashield)",
+   "w": 1920,
+   "x": 6000,
+   "y": -4900
+  },
+  "VM_base.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "Vida e mana · na base do mapa",
+   "w": 1920,
+   "x": 4000,
+   "y": -4900
+  },
+  "VM_classica.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "✔ ESCOLHIDA · Vida e mana · clássica refinada",
+   "w": 1920,
+   "x": 0,
+   "y": -4900
+  },
+  "VM_embutida.dc.html": {
+   "h": 1080,
+   "page": "historico",
+   "title": "Vida e mana · embutida no topo do mapa (com manashield)",
+   "w": 1920,
+   "x": 2000,
+   "y": -4900
+  },
+  "Party_Variacoes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "page": "party",
+   "title": "Frame de party · variações A/B/C e estados"
+  },
+  "Party_HUD_Lateral.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "page": "party",
+   "title": "A na HUD · janelinha na coluna esquerda"
+  },
+  "Party_HUD_Mapa.dc.html": {
+   "x": 4000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "page": "party",
+   "title": "B na HUD · placas no canto do mapa"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-08T16:05:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "atual",
+  "view": "canvas"
+ },
+ "notes": {
+  "a1": {
+   "kind": "title1",
+   "maxW": 5920,
+   "page": "atual",
+   "text": "HUD atual · 16:9 (prioridade)",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "a2": {
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "atual",
+   "text": "Opção dos arcos e adaptação 21:9",
+   "w": 240,
+   "x": 0,
+   "y": 1200
+  },
+  "j1": {
+   "kind": "title1",
+   "maxW": 3920,
+   "page": "janelas",
+   "text": "Base das janelas",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t1": {
+   "kind": "title1",
+   "maxW": 5200,
+   "page": "historico",
+   "text": "Direção: esqueleto da B, janelas da C",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t2": {
+   "kind": "title1",
+   "maxW": 5200,
+   "page": "historico",
+   "text": "Para comparar",
+   "w": 240,
+   "x": 0,
+   "y": 1200
+  },
+  "t3": {
+   "kind": "title1",
+   "maxW": 7840,
+   "page": "historico",
+   "text": "21:9 · a mesma HUD adaptada ao ultrawide",
+   "w": 240,
+   "x": 0,
+   "y": -2000
+  },
+  "t4": {
+   "kind": "title1",
+   "maxW": 5920,
+   "page": "historico",
+   "text": "16:9 · prioridade · B escura, fio cinza, chat redimensionável",
+   "w": 240,
+   "x": 0,
+   "y": -3600
+  },
+  "t5": {
+   "kind": "title1",
+   "maxW": 7920,
+   "page": "historico",
+   "text": "Vida e mana · escolhida: clássica refinada (as outras ficam como histórico)",
+   "w": 240,
+   "x": 0,
+   "y": -5200
+  },
+  "p1": {
+   "kind": "title1",
+   "maxW": 5920,
+   "text": "Frame de party · escolher A, B ou C",
+   "x": 0,
+   "y": -300,
+   "page": "party"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "B.dc.html",
+  "C.dc.html",
+  "A.dc.html",
+  "Tipica.dc.html",
+  "Cheia.dc.html",
+  "Minima.dc.html",
+  "T169.dc.html",
+  "C169.dc.html",
+  "E169.dc.html",
+  "VM_classica.dc.html",
+  "VM_embutida.dc.html",
+  "VM_base.dc.html",
+  "VM_arcos.dc.html",
+  "Atual_T169.dc.html",
+  "Atual_C169.dc.html",
+  "Atual_E169.dc.html",
+  "Atual_Arcos.dc.html",
+  "Atual_219.dc.html",
+  "Jan_Mini.dc.html",
+  "Jan_Grande.dc.html",
+  "Party_Variacoes.dc.html",
+  "Party_HUD_Lateral.dc.html",
+  "Party_HUD_Mapa.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "atual",
+   "name": "HUD atual"
+  },
+  {
+   "id": "janelas",
+   "name": "Janelas"
+  },
+  {
+   "id": "historico",
+   "name": "Histórico"
+  },
+  {
+   "id": "party",
+   "name": "Party"
+  }
+ ],
+ "title": "Eldast — Modernização da HUD"
+}

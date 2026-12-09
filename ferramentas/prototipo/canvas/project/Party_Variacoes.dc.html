@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Frame de party · variações e estados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Cinzel;src:url(/_blob/d77b41f8bb457c1db1a0bfb19ce812b5)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{margin:0;background:#000}
+.hud{width:2560px;height:1080px;overflow:hidden;font:11px Verdana,sans-serif;color:#c0c0c0;position:relative;image-rendering:pixelated}
+.abs{position:absolute}
+img{image-rendering:pixelated}
+#chassi{position:absolute;inset:0;background:#0b0f12 url(/_blob/d24f2cf89868a3b57bfa7209a9db43f6)}
+#chassi::before{content:"";position:absolute;inset:0;opacity:.11;
+background-image:url(/_blob/45696a937365195ba9562a9d688537b4);
+-webkit-mask:radial-gradient(ellipse 260px 360px at 195px 820px,#000 0,transparent 100%),radial-gradient(ellipse 260px 300px at 2365px 940px,#000 0,transparent 100%);}
+#chassi::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+.emblema{position:absolute;left:62px;top:780px;width:260px;opacity:.07;filter:grayscale(1) brightness(1.6) contrast(1.2)}
+.emblema2{position:absolute;left:2232px;top:925px;width:200px;opacity:.06;filter:grayscale(1) brightness(1.6)}
+.col{position:absolute;top:8px;width:184px}
+.pn{position:relative;background:#1f282e url(/_blob/0bc2c6b9883c90f962b3f390186b8c23);border:1px solid #040607;margin-bottom:6px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.03),inset 0 -1px 0 rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.9)}
+.pn>.h{height:21px;position:relative;display:flex;align-items:center;gap:6px;padding:0 6px 1px 7px;
+font:11px Cinzel;letter-spacing:.3px;color:#C8BBA0;text-shadow:0 1px 0 #000;background:linear-gradient(#ffffff0a,#0000)}
+.pn>.h::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#8F703A 18%,#8F703A 82%,transparent);opacity:.75}
+.pn.foco>.h::after{background:linear-gradient(90deg,transparent,#8F703A 12%,#C59A4E 50%,#8F703A 88%,transparent);opacity:1}
+.pn>.h .ic{width:9px;height:9px;flex:none}
+.los{width:6px;height:6px;transform:rotate(45deg);background:#8F703A;box-shadow:0 0 0 1px rgba(0,0,0,.5);flex:none;margin:0 1px}
+.pn.foco .los{background:#E2C383}
+.pn>.h .bt{margin-left:auto;display:flex;gap:3px;opacity:.28}
+.pn.foco>.h .bt{opacity:.75}
+.pn>.h .bt i{display:block;width:11px;height:11px;border:1px solid #6b7780;border-radius:1px;position:relative}
+.pn>.h .bt i.m::after{content:"";position:absolute;left:2px;right:2px;top:4px;height:1px;background:#aab}
+.pn>.h .bt i.x::after{content:"\00d7";position:absolute;left:1px;top:-3px;font:11px Verdana;color:#aab}
+.pn>.b{padding:5px 7px 7px}
+.poco{background:#07090b;box-shadow:inset 0 2px 3px rgba(0,0,0,.95),inset 0 0 0 1px #020304,0 1px 0 rgba(255,255,255,.06)}
+.slot{width:34px;height:34px;position:relative;display:inline-block;background:#080b0d url(/_blob/3d0bb59ac42917c0afd1886d3f8d0983) center/34px 34px;
+box-shadow:inset 0 2px 3px rgba(0,0,0,.9),inset 0 0 0 1px #020304,0 1px 0 rgba(255,255,255,.07)}
+.slot img{position:absolute;left:1px;top:1px;width:32px;height:32px}
+.slot img.sil{opacity:.22;filter:grayscale(1)}
+.slot b{position:absolute;right:2px;bottom:1px;font:bold 9px Verdana;color:#e8e8e8;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.slot .k{position:absolute;left:2px;top:1px;font:9px Verdana;color:#9aa6ad;text-shadow:1px 1px #000}
+.grid{display:grid;gap:3px}
+.row{display:flex;justify-content:space-between;line-height:14px;color:#b9c0c4}
+.row span:last-child{color:#e6e2d8}
+.prog{height:3px;margin:1px 0 4px;background:#07090b;box-shadow:inset 0 1px 1px #000}
+.prog i{display:block;height:100%;background:linear-gradient(#d9604c,#8e2a1d)}
+.prog.au i{background:linear-gradient(#e2c383,#8f703a)}
+.prog.ac i{background:linear-gradient(#6d8fc6,#3e5e8f)}
+.sep{height:1px;margin:5px 0;background:linear-gradient(90deg,transparent,#3a474f 20%,#3a474f 80%,transparent)}
+.bl{display:flex;align-items:center;gap:6px;height:24px;padding:0 4px;margin:0 -3px}
+.bl img{width:20px;height:20px}
+.bl .n{flex:1}
+.bl .hp{height:3px;margin-top:2px;background:#07090b}
+.bl .hp i{display:block;height:100%}
+.bl.sel{background:linear-gradient(90deg,#4E70A3cc,#3E5E8F66 70%,transparent);box-shadow:inset 2px 0 0 #E2C383}
+.bl.sel .n{color:#f3e9d2}
+.mapa{position:absolute;left:400px;top:56px;width:1760px;height:748px}
+.mapa .ouro{position:absolute;inset:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+background:linear-gradient(#F0D28C,#C59A4E 55%,#7E5C24);filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
+.mapa .vao{position:absolute;inset:2px;background:#0A1628;clip-path:polygon(10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% calc(100% - 10.5px),calc(100% - 10.5px) 100%,10.5px 100%,0 calc(100% - 10.5px),0 10.5px)}
+.mapa .fil{position:absolute;inset:4px;background:#8F703A;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+.mapa .mundo{position:absolute;inset:5px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+background:#000 url(/_blob/0b1799cf5d17a6198252a789b8da915d) center/cover;image-rendering:pixelated}
+.mapa .mundo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.mapa .lc{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#FFF1C8,#C59A4E 50%,#7E5C24);box-shadow:0 0 0 1px #000a}
+.status{position:absolute;left:50%;top:8px;transform:translateX(-50%);margin-left:0;width:980px;height:40px;display:flex;align-items:center;justify-content:center;gap:0;z-index:5}
+.barra{position:relative;width:420px;height:22px;
+clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+.barra.dir{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+.barra .aro{position:absolute;inset:0;background:linear-gradient(#C59A4E,#7E5C24)}
+.barra .po{position:absolute;inset:2px;background:#07090b;clip-path:inherit;box-shadow:inset 0 2px 3px #000}
+.barra .fi{position:absolute;top:2px;bottom:2px;left:2px}
+.barra.vida .fi{left:auto;right:2px;width:96%;background:linear-gradient(#ff6a55 0,#d1271b 35%,#8f1410 100%);box-shadow:inset 0 1px 0 #ffb3a8aa}
+.barra.mana .fi{left:2px;width:21%;background:linear-gradient(#8fa6ff 0,#3954e6 35%,#1b2a8f 100%);box-shadow:inset 0 1px 0 #c9d3ffaa}
+.barra .tx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 11px Verdana;color:#fff;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.medalhao{width:52px;height:52px;margin:0 -6px;position:relative;z-index:2;border-radius:50%;
+background:radial-gradient(circle at 50% 38%,#2A333F,#10151C 70%);box-shadow:0 0 0 2px #7E5C24,0 0 0 3px #0A1628,0 0 0 4px #C59A4E,0 4px 10px #000;
+display:flex;flex-direction:column;align-items:center;justify-content:center;font:13px Cinzel;color:#E2C383;line-height:13px}
+.medalhao small{font:8px Verdana;color:#A9B4BC;letter-spacing:.5px}
+.acao{position:absolute;left:400px;top:814px;width:1760px;height:42px;display:flex;justify-content:center;gap:3px;align-items:center}
+.acao .grupo{display:flex;gap:3px;padding:3px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.05)}
+.acao .div{width:14px}
+.console{position:absolute;left:400px;top:864px;width:1760px;height:208px}
+.tabs{display:flex;gap:3px;height:22px;align-items:flex-end;padding-left:6px}
+.tab{height:21px;padding:0 14px;display:flex;align-items:center;gap:6px;font:11px Verdana;color:#C8BBA0;
+background:linear-gradient(#4A433A,#332D27);box-shadow:inset 0 0 0 1px #8F7A5555,inset 0 1px 0 #ffffff14;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 4px)}
+.tab.on{background:linear-gradient(#4E70A3,#3E5E8F);color:#F3E9D2;box-shadow:inset 0 0 0 1px #8fb0e066,inset 0 1px 0 #ffffff30}
+.tab.on .los{background:#E2C383;width:5px;height:5px}
+.tab.novo{color:#F0D28C}
+.msgs{height:158px;padding:7px 10px;font:11px Verdana;line-height:15px;overflow:hidden;position:relative}
+.msgs p{white-space:nowrap}
+.y{color:#ffff00}.w{color:#e8e8e8}.g{color:#00f000}.lb{color:#9f9dfd}.o{color:#f6a731}.t{color:#7d8891}
+.entrada{height:24px;margin-top:3px;display:flex;gap:4px}
+.entrada .modo{width:58px;display:flex;align-items:center;justify-content:center;font:11px Verdana;color:#C8BBA0;background:linear-gradient(#4A433A,#332D27);box-shadow:inset 0 0 0 1px #8F7A5555}
+.entrada .campo{flex:1;padding:0 8px;display:flex;align-items:center;color:#7d8891}
+.duo{display:flex;gap:8px}.duo>.msgs{flex:1}
+.lado{width:520px;margin-top:-22px}.lado .tabs{padding-left:4px}
+.v-c .lado{display:none}
+.mini{position:relative;height:150px;background:#000 url(/_blob/fcc1c6d49caefb9e6a6a79e9ba1b1703) center/cover;image-rendering:pixelated;box-shadow:inset 0 0 0 1px #000,inset 0 0 12px rgba(0,0,0,.8)}
+.rosa{position:absolute;right:5px;top:5px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#2A333F,#10151C);box-shadow:0 0 0 1px #7E5C24,0 0 0 2px #000,0 2px 5px #000;
+display:flex;align-items:center;justify-content:center;font:9px Cinzel;color:#E2C383}
+.coord{display:flex;justify-content:space-between;margin-top:5px;color:#8b979e;font-size:10px}
+.inv{display:grid;grid-template-columns:34px 34px 34px;gap:4px;justify-content:start}
+.cap{display:flex;flex-direction:column;gap:4px;margin-left:8px}
+.mini-box{width:52px;height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:9px Verdana;color:#8b979e;line-height:10px}
+.mini-box b{color:#e6e2d8;font-size:10px}
+.modos{display:grid;grid-template-columns:20px 20px;gap:3px;margin-top:2px}
+.modos i{width:20px;height:20px;display:block;background-position:0 0;box-shadow:0 1px 2px #000}
+.modos i.on{background-position:0 -20px;box-shadow:0 0 0 1px #C59A4E,0 1px 2px #000}
+.vip{line-height:15px}
+.vip .on{color:#6CCB72}.vip .off{color:#b84a3e}
+.vip .on::before,.vip .off::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
+.v-a #chassi::before,.v-a .emblema,.v-a .emblema2{display:none}
+.v-a #chassi{background:#11171a url(/_blob/27bfce76200e499ab859d18e36559bde)}
+.v-a .pn{margin-bottom:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.6)}
+.v-a .pn>.h{font:bold 10px Verdana;letter-spacing:0;color:#C8BBA0}
+.v-a .mapa .ouro{background:#000;filter:none;clip-path:none}
+.v-a .mapa .vao,.v-a .mapa .lc{display:none}
+.v-a .mapa .fil{inset:1px;background:#2c383f;clip-path:none}
+.v-a .mapa .mundo{inset:2px;clip-path:none}
+.v-a .mapa{top:34px;height:770px}
+.v-a .status{width:1760px;left:400px;transform:none;top:8px;height:20px;gap:6px}
+.v-a .medalhao{display:none}
+.v-a .barra{width:877px;height:16px;clip-path:none}
+.v-a .barra .aro{background:#000}
+.v-a .barra .po{inset:1px;clip-path:none}
+.v-a .barra .fi{top:1px;bottom:1px}
+.v-a .tab{clip-path:none;background:linear-gradient(#2f3b43,#1d252a);box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #ffffff12}
+.v-a .tab.on{background:linear-gradient(#3f515b,#2c383f);box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #ffffff22}
+.v-a .tab .los{display:none}
+.v-a .acao .grupo{background:none;box-shadow:none;padding:0}
+.v-c .mapa{left:0;top:0;width:2560px;height:1080px}
+.v-c .mapa .ouro,.v-c .mapa .vao,.v-c .mapa .fil,.v-c .mapa .lc{display:none}
+.v-c .mapa .mundo{inset:0;clip-path:none}
+.v-c .mapa .mundo::after{box-shadow:inset 0 0 220px rgba(0,0,0,.85)}
+.v-c #chassi::before,.v-c .emblema,.v-c .emblema2{display:none}
+.v-c .pn{background:rgba(13,18,21,.86) url(/_blob/0bc2c6b9883c90f962b3f390186b8c23);background-blend-mode:multiply;background-color:rgba(18,24,28,.84);border-color:#000000aa}
+.v-c .col.e1{left:14px}.v-c .col.e2{left:204px}.v-c .col.d1{left:2362px}.v-c .col.d2{left:2172px}
+.v-c .col{top:14px}
+.v-c .console{left:400px;top:880px;width:1100px;height:186px}
+.v-c .console .msgs{height:136px;background:rgba(3,5,7,.62)}
+.v-c .acao{top:820px}
+.v-c .acao .grupo{background:rgba(0,0,0,.55)}
+.v-c .status{top:14px}
+.v-c .panel-only-b{display:none}
+.v-d #chassi{background:#030405}
+.v-d #chassi::before{opacity:.07}
+.v-d #chassi::after{background:radial-gradient(ellipse at 50% 40%,transparent 60%,rgba(0,0,0,.6))}
+.v-d .emblema,.v-d .emblema2{opacity:.045}
+.v-d .pn{background:#0f1417;border-color:#000;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.075),inset 1px 0 0 rgba(255,255,255,.025),inset 0 -1px 0 rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.025)}
+.v-d .slot{background:#080b0d}
+.v-d .mini-box{background:#080b0d}
+.v-d .msgs{background:#07090b}
+.v-d.serifa .pn>.h{font:13px "Times New Roman",serif;letter-spacing:0}
+.m-of{background-image:url(/_blob/6a5ce321fb6ff6cedb996993c82626c7)}.m-ch{background-image:url(/_blob/a6260e20cb9ed72e50de9579d3cc76d1)}.m-ba{background-image:url(/_blob/f988329dd249ad1f688aa163ec59a54b)}.m-sa{background-image:url(/_blob/79550cc6927a039b3effb769955e78de)}.m-de{background-image:url(/_blob/76324b437cb964f6f240d7d6ffad06a7)}.m-mo{background-image:url(/_blob/3b5bf61cfc72bd151f780270e1b51bcf)}
+.v-e #chassi{background:#0d1113 url(/_blob/8a94e65211e0aed2eb823b2334dfe45b)}
+.v-e #chassi::before{opacity:1;-webkit-mask:none;mask:none;background-image:radial-gradient(ellipse 55% 50% at 50% 28%,rgba(150,175,190,.10),transparent 72%),radial-gradient(ellipse 28% 65% at 0% 18%,rgba(150,175,190,.08),transparent 70%),radial-gradient(ellipse 28% 65% at 100% 18%,rgba(150,175,190,.08),transparent 70%),linear-gradient(rgba(255,255,255,.025),transparent 35%)}
+.v-e .pn{background:#192227 url(/_blob/0c19d6931eceb69f4c30e6ef2189ca10)}
+.sb{position:absolute;z-index:5}
+.sb .bar{position:relative;height:14px;flex:1;background:#07090b;box-shadow:inset 0 1px 2px #000,0 0 0 1px #000,0 0 0 2px rgba(75,90,99,.7)}
+.sb .bar>i{position:absolute;left:0;top:0;bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.sb .bar.hp>i{background:linear-gradient(#ff6a55,#d1271b 40%,#8f1410)}
+.sb .bar.mp>i{background:linear-gradient(#8fa6ff,#3954e6 40%,#1b2a8f)}
+.sb .bar>b{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font:bold 10px Verdana;color:#fff;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.sb.cla{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:3px}
+.sb.cla .bar{height:16px}
+.sb.cla .bar>b{font-size:11px}
+.sb.cla .xp{grid-column:1 / span 2;height:6px}
+.sb .bar>s{position:absolute;left:0;bottom:0;height:33%;background:linear-gradient(#c58cf2,#a33ee0 50%,#6a2398);box-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.sb.emb{display:flex;gap:10px;align-items:center;padding:5px 10px;background:rgba(4,6,8,.6);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)}
+.sb.emb{display:grid;grid-template-columns:auto 1fr 1fr;column-gap:10px;row-gap:3px;align-items:center}
+.sb.emb .lv{grid-row:1 / span 3}
+.sb.emb .bar{height:16px}
+.sb.emb .bar>b{font-size:11px}
+.sb.emb .bar.hp>i{background:linear-gradient(#6ee66e,#22b522 45%,#117a11)}
+.sb.emb .sh{grid-column:3;height:4px}
+.sb.emb .xp{grid-column:2 / span 2;height:6px}
+.sb .bar.xp>i{background:linear-gradient(#f6e27a,#d8b524 50%,#8f760c);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.sb .mpcol{flex:1;display:flex;flex-direction:column;gap:2px}
+.sb .mpcol .bar{flex:none}
+.sb .bar.sh{height:4px}
+.sb .bar.sh>i{background:linear-gradient(#c58cf2,#a33ee0 50%,#6a2398);box-shadow:none}
+.arcos{position:absolute;z-index:4;pointer-events:none}
+.sb .lv{font:12px Cinzel;color:#E2C383;text-shadow:0 1px 0 #000;white-space:nowrap}
+.sb .lv small{font:8px Verdana;color:#A9B4BC;margin-right:3px}
+.sb.base{display:flex;gap:8px;align-items:center;padding:6px 10px 6px 6px;background:rgba(4,6,8,.62);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5)}
+.sb.base .col2{flex:1;display:flex;flex-direction:column;gap:5px}
+.sb.base .bar{flex:none}
+.sb.base .bar.hp{height:16px}
+.sb.base .bar.mp{height:11px}
+.sb.base .bar.mp>b{font-size:9px}
+.sb .med{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:12px Cinzel;color:#E2C383;background:radial-gradient(circle at 50% 38%,#2A333F,#10151C 70%);box-shadow:0 0 0 1px #000,0 0 0 2px #4b5a63,0 0 0 3px #000}
+.eqhm{display:flex;flex-direction:column;gap:4px;margin:1px 0 7px}
+.eqhm>div{display:flex;align-items:center;height:11px}
+.eqhm .ic{width:12px;height:11px;flex:none;background-repeat:no-repeat}
+.eqhm .ic.h{background-image:url(/_blob/ee95e7ec347304d7d249af6d334c9d6b)}.eqhm .ic.m{background-image:url(/_blob/716d9acc931d1c3429bd58910fb9c554)}
+.eqhm .tr{flex:1;height:11px;margin:0 8px 0 4px;position:relative;box-sizing:border-box;border-style:solid;border-width:0 6px;border-image:url(/_blob/1bf8d0f900573cd7ed0ddcc1ee57d07a) 0 6 fill / 0 6px repeat}
+.eqhm .fl{position:absolute;left:-6px;top:0;height:11px;box-sizing:border-box;border-style:solid;border-width:0 7px 0 5px}
+.eqhm .fl.h{border-image:url(/_blob/d58d200a252d92f87bbed6b7210dfd5f) 0 7 0 5 fill / 0 7px 0 5px repeat}.eqhm .fl.m{border-image:url(/_blob/4689316b1c0a617dd7fa58abc5abb4f7) 0 7 0 5 fill / 0 7px 0 5px repeat}
+.eqhm span{width:38px;flex:none;color:#c0c0c0}
+.col,.mvw,.vbar,.hrow,.lock{position:absolute}
+.col{width:176px}
+.pn>.h{white-space:nowrap;letter-spacing:0;gap:5px}
+.cap{margin-left:6px}
+.mini-box{width:44px}
+.vbar{display:flex;flex-direction:column;gap:3px;padding:3px;background:rgba(0,0,0,.4);box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.05)}
+.hrow{display:flex;gap:3px;padding:3px;justify-content:center;background:rgba(0,0,0,.4);box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.05)}
+.lock{height:14px;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.lock i{width:7px;height:6px;border:1px solid #6b7780;border-radius:1px;position:relative;margin-top:3px}
+.lock i::before{content:"";position:absolute;left:0;top:-5px;width:3px;height:4px;border:1px solid #6b7780;border-bottom:0;border-radius:3px 3px 0 0}
+.mvw .mini{height:208px}
+.console .msgs{padding:4px 10px}
+.status{top:4px;height:30px}
+.status .barra{height:18px}
+.status .medalhao{width:40px;height:40px;font-size:12px;line-height:12px;margin-top:6px}
+.status .medalhao small{font-size:7px}
+.vbar{padding:2px}
+.hrow{justify-content:flex-start;padding:2px}
+.cds{position:absolute;display:flex;flex-direction:column;gap:2px;padding:3px;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.colbt{position:absolute;display:flex;flex-direction:column;gap:2px}
+.colbt i{display:block;width:12px;height:16px;background:linear-gradient(#2a353c,#182025);box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.colbt i::after{content:"";position:absolute;left:3px;top:4px;border:4px solid transparent;border-left:5px solid #aeb8be;border-right:0}
+.colbt i.l::after{left:3px;border-left:0;border-right:5px solid #aeb8be;border-left-width:0}
+.colbt i.off{opacity:.35}
+.cds i{display:block;width:20px;height:20px;background-image:url(/_blob/d64a003c67b11dfb181213bfe791f62f);box-shadow:0 0 0 1px #000;position:relative}
+.cds i.cd::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,0 100%,0 60%)}
+.mapa .mundo{background-size:cover}
+.mapa.cinza .ouro{background:#000;filter:drop-shadow(0 8px 18px rgba(0,0,0,.75));clip-path:none}
+.mapa.cinza .vao,.mapa.cinza .lc{display:none}
+.mapa.cinza .fil{inset:1px;background:#4b5a63;clip-path:none}
+.mapa.cinza .mundo{inset:2px;clip-path:none}
+.medalhao.cinza{box-shadow:0 0 0 1px #000,0 0 0 2px #4b5a63,0 0 0 3px #000,0 4px 10px #000}
+.barra.cinza .aro{background:#4b5a63}
+
+.voc{display:block;width:9px;height:9px;background-image:url(/_blob/ea55a9cd756c64f00d0ce4d9329a6b77);background-repeat:no-repeat;flex:none}
+.shl{display:block;width:11px;height:11px;background-repeat:no-repeat;flex:none}
+.shl.ls{background-image:url(/_blob/964c861ca26f25b7ce3f4e39b373be6b)}.shl.ms{background-image:url(/_blob/77713c428382e23f901c6ded6a51bbe9)}.shl.ln{background-image:url(/_blob/b193310a17eb92941b277c5d3140a70b)}
+.mb{display:block;width:14px;height:14px;background-image:url(/_blob/4f3e05d28b1a79d77ed0e4fdfddeade2);background-repeat:no-repeat;flex:none}
+.bt2{margin-left:auto;display:flex;gap:1px;align-items:center}
+.bt2 .mb.dim{opacity:.35}
+.pq-cnt{font:10px Verdana;color:#7D8891;margin-left:2px}
+/* cores da vida: mesmas faixas da barra em cima da cabeça, em degradê */
+.hv1{background:linear-gradient(#55c95c,#22802b)}
+.hv2{background:linear-gradient(#86b25a,#4b7030)}
+.hv3{background:linear-gradient(#d2bd45,#86721a)}
+.hv4{background:linear-gradient(#d4503f,#7c1c13)}
+.mpf{background:linear-gradient(#7d95ff,#3b55c4)}
+.pfx{display:block;width:6px;height:6px;transform:rotate(45deg);background:#E2C383;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 4px rgba(226,195,131,.6);flex:none;margin:0 1px}
+
+/* A · janelinha lateral */
+.pa{position:relative;padding:4px 7px 5px;margin:0 -7px}
+.pa+.pa{box-shadow:inset 0 1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.025)}
+.pa .tp{display:flex;align-items:center;gap:5px;height:13px}
+.pa .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d6d2c8}
+.pa .pc{font:10px Verdana;color:#A9B4BC;text-align:right;flex:none}
+.pa .hp{position:relative;height:6px;margin-top:3px;background:#07090b;box-shadow:inset 0 1px 1px #000,0 0 0 1px #000}
+.pa .hp i{display:block;height:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.pa .mp{height:2px;margin-top:2px;background:#07090b;box-shadow:0 0 0 1px #000}
+.pa .mp i{display:block;height:100%}
+.pa.sel{background:linear-gradient(90deg,#4E70A3cc,#3E5E8F55 70%,transparent);box-shadow:inset 2px 0 0 #E2C383}
+.pa.sel .nm{color:#f3e9d2}
+.pa.hov{background:linear-gradient(90deg,rgba(70,61,52,.75),rgba(51,45,39,.3) 75%,transparent)}
+.pa.alr{background:linear-gradient(90deg,rgba(150,30,20,.38),rgba(120,25,15,.10) 75%,transparent);box-shadow:inset 2px 0 0 #d9604c}
+.pa.alr .nm{color:#F2B3A6}
+.pa.alr .pc{color:#ff8a78;font-weight:bold}
+.pa.alr .hp{box-shadow:inset 0 1px 1px #000,0 0 0 1px #000,0 0 6px rgba(217,96,76,.75)}
+.pa.lng{opacity:.45}
+.pa.lng .hp i,.pa.lng .mp i{filter:grayscale(.8)}
+
+/* A compacta · grade de 2 colunas (party grande) */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:1px 0}
+.pg .tl{position:relative;height:22px;background:#07090b;box-shadow:inset 0 1px 1px #000,0 0 0 1px #000;overflow:hidden}
+.pg .tl>i{position:absolute;left:0;top:0;bottom:2px;opacity:.62}
+.pg .tl>s{position:absolute;left:0;bottom:0;height:2px}
+.pg .tl .t{position:absolute;inset:0 4px 2px 4px;display:flex;align-items:center;gap:4px;font:10px Verdana;color:#ECE7DC;text-shadow:1px 1px 0 #000,-1px 0 0 #000,0 -1px 0 #000;white-space:nowrap;overflow:hidden}
+.pg .tl .t span{overflow:hidden;text-overflow:ellipsis}
+.pg .tl.alr{box-shadow:inset 0 0 0 1px #d9604c,0 0 6px rgba(217,96,76,.7)}
+.pg .tl.lng{opacity:.45}
+.pg .tl.sel{box-shadow:inset 0 0 0 1px #E2C383,0 0 0 1px #000}
+
+/* B · placas flutuando no mapa */
+.pbw{position:relative;width:172px}
+.pbh{display:flex;align-items:center;gap:5px;height:17px;padding:0 4px 0 5px;margin-bottom:3px;font:bold 10px Verdana;color:#C8BBA0;text-shadow:1px 1px 0 #000;background:rgba(6,8,10,.78);box-shadow:0 0 0 1px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
+.pbh .los{width:5px;height:5px}
+.pbw.fant .pbh{opacity:0}
+.pb{position:relative;height:24px;margin-bottom:3px;background:rgba(5,7,9,.70);box-shadow:0 0 0 1px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05),0 3px 8px rgba(0,0,0,.45)}
+.pb>i{position:absolute;left:0;top:0;bottom:3px;opacity:.6}
+.pb>s{position:absolute;left:0;bottom:0;height:2px}
+.pb .t{position:absolute;inset:0 6px 3px 5px;display:flex;align-items:center;gap:5px;color:#F1ECE2;text-shadow:1px 1px 0 #000,-1px 0 0 #000,0 -1px 0 #000,1px 0 0 #000}
+.pb .t .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb .t .pc{font:10px Verdana;color:#D7DEE3;flex:none}
+.pb.alr{box-shadow:0 0 0 1px #000,0 0 0 2px #d9604c,0 0 10px rgba(217,96,76,.75)}
+.pb.alr .pc{color:#ffb3a6;font-weight:bold}
+.pb.hov{box-shadow:0 0 0 1px #000,0 0 0 2px rgba(197,154,78,.85),0 3px 8px rgba(0,0,0,.45)}
+.pb.lng{opacity:.5}
+.pb.lng>i{filter:grayscale(.85)}
+
+/* pranchas */
+.tit{position:absolute;left:40px;top:28px;font:22px Cinzel;color:#E2C383}
+.sub{position:absolute;left:40px;top:62px;font:12px Verdana;color:#A9B4BC;width:1800px}
+.cell{position:absolute}
+.cell .z{zoom:1.6;position:relative}
+.cap2{margin-top:12px;width:300px;font:11px Verdana;color:#A9B4BC;line-height:16px}
+.cap2 b{display:block;color:#E2C383;font:bold 11px Verdana;margin-bottom:2px}
+.chao{position:relative;padding:10px;background:#000 url(/_blob/0b1799cf5d17a6198252a789b8da915d) -260px -120px;box-shadow:0 0 0 1px #4b5a63,0 0 0 2px #000}
+.chao.esc{background-position:-900px -520px}
+.legend{position:absolute;left:0;right:0;top:640px;bottom:0;background:rgba(8,10,12,.92);box-shadow:0 -1px 0 rgba(75,90,99,.5)}
+.legend .gt{position:absolute;font:bold 11px Verdana;color:#E2C383}
+.st{position:absolute;width:230px}
+.st .lb{margin-top:10px;font:10px Verdana;color:#7D8891;line-height:14px}
+.st .lb b{color:#C8BBA0;font-weight:bold}
+
+</style>
+</helmet>
+<div class="hud v-b v-e" style="position: relative; width: 1920px; height: 1080px">
+<div id="chassi"></div>
+<div class="tit">Frame de party</div><div class="sub">Três caminhos para a mesma informação (vida, mana, vocação, líder e XP compartilhada, alcance). Tudo vem do que o cliente já recebe: nada novo no servidor. Ampliado 1,6×.</div><div class="cell" style="left:40px;top:110px"><div class="z"><div class="pn foco" style="width:176px"><div class="h"><span class="los"></span>Party<span class="pq-cnt">6</span><span class="bt2"><i class="shl ls" style="margin-right:3px"></i><i class="mb" style="background-position:-98px -14px"></i><i class="mb" style="background-position:-56px -14px"></i><i class="mb" style="background-position:-0px -0px"></i><i class="mb" style="background-position:-28px -0px"></i></span></div><div class="b" style="padding:3px 7px 4px"><div class="pa "><div class="tp"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div><div class="hp"><i class="hv2" style="width:88%"></i></div><div class="mp"><i class="mpf" style="width:41%"></i></div></div><div class="pa "><div class="tp"><i class="voc" style="background-position:-27px 0"></i><i class="pfx"></i><span class="nm">Iolanda</span><span class="pc">100%</span></div><div class="hp"><i class="hv1" style="width:100%"></i></div><div class="mp"><i class="mpf" style="width:76%"></i></div></div><div class="pa alr"><div class="tp"><i class="voc" style="background-position:-9px 0"></i><span class="nm">Rabe</span><span class="pc">27%</span></div><div class="hp"><i class="hv4" style="width:27%"></i></div><div class="mp"><i class="mpf" style="width:58%"></i></div></div><div class="pa "><div class="tp"><i class="voc" style="background-position:-18px 0"></i><span class="nm">Kotoko</span><span class="pc">64%</span></div><div class="hp"><i class="hv2" style="width:64%"></i></div><div class="mp"><i class="mpf" style="width:22%"></i></div></div><div class="pa lng"><div class="tp"><i class="voc" style="background-position:-36px 0"></i><span class="nm">Teniogo</span><span class="pc">&mdash;</span></div><div class="hp"><i class="hv1" style="width:100%"></i></div><div class="mp"><i class="mpf" style="width:90%"></i></div></div></div></div></div><div class="cap2" style="width:300px"><b>A · Janelinha lateral</b>Mesma moldura das outras janelinhas: entra na coluna, minimiza, trava, salva a posição. Uma linha por membro: vocação, nome, % de vida; barra de vida de 6 px em poço e a mana em 2 px por baixo. O escudo do líder diz se a XP compartilhada está ligada.</div></div><div class="cell" style="left:560px;top:110px"><div class="z"><div class="chao"><div class="pbw"><div class="pbh"><span class="los"></span>Party<span class="pq-cnt">6</span><span class="bt2"><i class="mb" style="background-position:-98px -14px"></i><i class="mb" style="background-position:-56px -14px"></i></span></div><div class="pb "><i class="hv2" style="width:88%"></i><s class="mpf" style="width:41%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div></div><div class="pb "><i class="hv1" style="width:100%"></i><s class="mpf" style="width:76%"></s><div class="t"><i class="voc" style="background-position:-27px 0"></i><i class="pfx"></i><span class="nm">Iolanda</span><span class="pc">100%</span></div></div><div class="pb alr"><i class="hv4" style="width:27%"></i><s class="mpf" style="width:58%"></s><div class="t"><i class="voc" style="background-position:-9px 0"></i><span class="nm">Rabe</span><span class="pc">27%</span></div></div><div class="pb "><i class="hv2" style="width:64%"></i><s class="mpf" style="width:22%"></s><div class="t"><i class="voc" style="background-position:-18px 0"></i><span class="nm">Kotoko</span><span class="pc">64%</span></div></div><div class="pb lng"><i class="hv1" style="width:100%"></i><s class="mpf" style="width:90%"></s><div class="t"><i class="voc" style="background-position:-36px 0"></i><span class="nm">Teniogo</span><span class="pc">&mdash;</span></div></div></div></div></div><div class="cap2" style="width:300px"><b>B · Placas no mapa</b>Sem janela: placas escuras translúcidas no canto do mapa, a barra é a própria placa (vida no fundo, mana no filete de baixo). O cabeçalho “Party” só aparece com o mouse em cima, para arrastar e travar. Segue o princípio “o que acontece no jogo fica na tela”.</div></div><div class="cell" style="left:1080px;top:110px"><div class="z"><div class="pn" style="width:176px"><div class="h"><span class="los"></span>Party<span class="pq-cnt">10</span><span class="bt2"><i class="shl ls" style="margin-right:3px"></i><i class="mb dim" style="background-position:-0px -0px"></i><i class="mb dim" style="background-position:-28px -0px"></i></span></div><div class="b" style="padding:5px 6px 6px"><div class="pg"><div class="tl "><i class="hv2" style="width:88%"></i><s class="mpf" style="width:41%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span>Menino Ney</span></div></div><div class="tl "><i class="hv1" style="width:100%"></i><s class="mpf" style="width:76%"></s><div class="t"><i class="voc" style="background-position:-27px 0"></i><span>Iolanda</span></div></div><div class="tl alr"><i class="hv4" style="width:27%"></i><s class="mpf" style="width:58%"></s><div class="t"><i class="voc" style="background-position:-9px 0"></i><span>Rabe</span></div></div><div class="tl "><i class="hv2" style="width:64%"></i><s class="mpf" style="width:22%"></s><div class="t"><i class="voc" style="background-position:-18px 0"></i><span>Kotoko</span></div></div><div class="tl lng"><i class="hv1" style="width:100%"></i><s class="mpf" style="width:90%"></s><div class="t"><i class="voc" style="background-position:-36px 0"></i><span>Teniogo</span></div></div><div class="tl "><i class="hv1" style="width:95%"></i><s class="mpf" style="width:60%"></s><div class="t"><i class="voc" style="background-position:-27px 0"></i><span>Hanna</span></div></div><div class="tl sel"><i class="hv2" style="width:71%"></i><s class="mpf" style="width:35%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span>Vexon</span></div></div><div class="tl "><i class="hv3" style="width:49%"></i><s class="mpf" style="width:81%"></s><div class="t"><i class="voc" style="background-position:-18px 0"></i><span>Lyra</span></div></div><div class="tl "><i class="hv1" style="width:100%"></i><s class="mpf" style="width:44%"></s><div class="t"><i class="voc" style="background-position:-9px 0"></i><span>Old Tom</span></div></div></div></div></div></div><div class="cap2" style="width:300px"><b>C · Grade compacta (party grande)</b>Modo compacto da A para parties de 6 a 10+: duas colunas de ladrilhos, a vida pinta o fundo, mana no filete. Some o %; o alerta vira contorno vermelho. Liga pelo botão de filtro ou sozinho a partir de 6 membros.</div></div><div class="cell" style="left:1600px;top:110px"><div class="z"><div class="chao esc"><div class="pbw fant"><div class="pbh"><span class="los"></span>Party<span class="pq-cnt">4</span><span class="bt2"><i class="mb" style="background-position:-98px -14px"></i><i class="mb" style="background-position:-56px -14px"></i></span></div><div class="pb "><i class="hv2" style="width:88%"></i><s class="mpf" style="width:41%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div></div><div class="pb "><i class="hv1" style="width:100%"></i><s class="mpf" style="width:76%"></s><div class="t"><i class="voc" style="background-position:-27px 0"></i><i class="pfx"></i><span class="nm">Iolanda</span><span class="pc">100%</span></div></div><div class="pb alr"><i class="hv4" style="width:27%"></i><s class="mpf" style="width:58%"></s><div class="t"><i class="voc" style="background-position:-9px 0"></i><span class="nm">Rabe</span><span class="pc">27%</span></div></div></div></div></div><div class="cap2" style="width:260px"><b>B sobre chão escuro, sem mouse</b>Conferência de legibilidade: com o cabeçalho escondido sobram só as placas. Texto creme com contorno preto, como o nome em cima do personagem.</div></div><div class="legend"><div class="gt" style="left:40px;top:18px">Estados · A (lateral)</div><div class="st" style="left:40px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa "><div class="tp"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div><div class="hp"><i class="hv2" style="width:88%"></i></div><div class="mp"><i class="mpf" style="width:41%"></i></div></div></div></div></div><div class="lb"><b>normal</b><br>linha sem fundo; separador de 1 px</div></div><div class="st" style="left:340px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa hov"><div class="tp"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div><div class="hp"><i class="hv2" style="width:88%"></i></div><div class="mp"><i class="mpf" style="width:41%"></i></div></div></div></div></div><div class="lb"><b>mouse em cima</b><br>fundo marrom das abas (hover)</div></div><div class="st" style="left:640px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa alr"><div class="tp"><i class="voc" style="background-position:-9px 0"></i><span class="nm">Rabe</span><span class="pc">27%</span></div><div class="hp"><i class="hv4" style="width:27%"></i></div><div class="mp"><i class="mpf" style="width:58%"></i></div></div></div></div></div><div class="lb"><b>abaixo do alerta (50%)</b><br>faixa vermelha à esquerda, brilho na barra; pulsa a cada 350 ms</div></div><div class="st" style="left:940px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa lng"><div class="tp"><i class="voc" style="background-position:-36px 0"></i><span class="nm">Teniogo</span><span class="pc">&mdash;</span></div><div class="hp"><i class="hv1" style="width:100%"></i></div><div class="mp"><i class="mpf" style="width:90%"></i></div></div></div></div></div><div class="lb"><b>fora de alcance</b><br>apagado e sem %; a última vida conhecida fica cinza</div></div><div class="st" style="left:1240px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa "><div class="tp"><i class="voc" style="background-position:-27px 0"></i><i class="pfx"></i><span class="nm">Iolanda</span><span class="pc">100%</span></div><div class="hp"><i class="hv1" style="width:100%"></i></div><div class="mp"><i class="mpf" style="width:76%"></i></div></div></div></div></div><div class="lb"><b>fixado no topo</b><br>losango dourado antes do nome (menu do botão direito)</div></div><div class="st" style="left:1540px;top:46px"><div class="z" style="zoom:1.4"><div class="pn" style="width:176px;margin:0"><div class="b" style="padding:3px 7px"><div class="pa sel"><div class="tp"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Vexon</span><span class="pc">71%</span></div><div class="hp"><i class="hv2" style="width:71%"></i></div></div></div></div></div><div class="lb"><b>alvo / sem mana</b><br>aço azul como na Battle List; mana pode ser desligada</div></div><div class="gt" style="left:40px;top:214px">Estados · B (placas)</div><div class="st" style="left:40px;top:242px"><div class="z" style="zoom:1.4"><div class="chao" style="padding:6px;width:max-content"><div class="pbw"><div class="pb "><i class="hv2" style="width:88%"></i><s class="mpf" style="width:41%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div></div></div></div></div><div class="lb"><b>normal</b><br>placa 70% opaca</div></div><div class="st" style="left:340px;top:242px"><div class="z" style="zoom:1.4"><div class="chao" style="padding:6px;width:max-content"><div class="pbw"><div class="pb hov"><i class="hv2" style="width:88%"></i><s class="mpf" style="width:41%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ls"></i><span class="pc">88%</span></div></div></div></div></div><div class="lb"><b>mouse em cima</b><br>contorno dourado de foco</div></div><div class="st" style="left:640px;top:242px"><div class="z" style="zoom:1.4"><div class="chao" style="padding:6px;width:max-content"><div class="pbw"><div class="pb alr"><i class="hv4" style="width:27%"></i><s class="mpf" style="width:58%"></s><div class="t"><i class="voc" style="background-position:-9px 0"></i><span class="nm">Rabe</span><span class="pc">27%</span></div></div></div></div></div><div class="lb"><b>abaixo do alerta</b><br>contorno vermelho com brilho, pulsando</div></div><div class="st" style="left:940px;top:242px"><div class="z" style="zoom:1.4"><div class="chao" style="padding:6px;width:max-content"><div class="pbw"><div class="pb lng"><i class="hv1" style="width:100%"></i><s class="mpf" style="width:90%"></s><div class="t"><i class="voc" style="background-position:-36px 0"></i><span class="nm">Teniogo</span><span class="pc">&mdash;</span></div></div></div></div></div><div class="lb"><b>fora de alcance</b><br>meia opacidade, barra cinza</div></div><div class="st" style="left:1240px;top:242px"><div class="z" style="zoom:1.4"><div class="chao esc" style="padding:6px;width:max-content"><div class="pbw"><div class="pb "><i class="hv1" style="width:100%"></i><s class="mpf" style="width:100%"></s><div class="t"><i class="voc" style="background-position:-0px 0"></i><span class="nm">Menino Ney</span><i class="shl ln"></i><span class="pc">100%</span></div></div></div></div></div><div class="lb"><b>líder, XP compartilhada desligada</b><br>escudo do líder com o X vermelho</div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

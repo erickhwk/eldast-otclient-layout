@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Eldast — HUD</title>
+<style>
+@font-face{font-family:Cinzel;src:url(t/Cinzel-Bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{width:2560px;height:1080px;overflow:hidden;font:11px Verdana,sans-serif;color:#c0c0c0;position:relative;image-rendering:pixelated}
+.abs{position:absolute}
+img{image-rendering:pixelated}
+
+/* ---------- camada 0: chassi ---------- */
+#chassi{position:absolute;inset:0;background:#0b0f12 url(t/chassi.png)}
+#chassi::before{content:"";position:absolute;inset:0;opacity:.11;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cg fill='none' stroke='%23F0D28C' stroke-width='1.1'%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='20' cy='0' r='10'/%3E%3Ccircle cx='0' cy='20' r='10'/%3E%3Ccircle cx='20' cy='20' r='10'/%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/g%3E%3C/svg%3E");
+ -webkit-mask:radial-gradient(ellipse 260px 360px at 195px 820px,#000 0,transparent 100%),radial-gradient(ellipse 260px 300px at 2365px 940px,#000 0,transparent 100%);
+}
+#chassi::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+.emblema{position:absolute;left:62px;top:780px;width:260px;opacity:.07;filter:grayscale(1) brightness(1.6) contrast(1.2)}
+.emblema2{position:absolute;left:2232px;top:925px;width:200px;opacity:.06;filter:grayscale(1) brightness(1.6)}
+
+/* ---------- camada 1: painéis ---------- */
+.col{position:absolute;top:8px;width:184px}
+.pn{position:relative;background:#1f282e url(t/pedra.png);border:1px solid #040607;margin-bottom:6px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.03),inset 0 -1px 0 rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.9)}
+.pn>.h{height:21px;position:relative;display:flex;align-items:center;gap:6px;padding:0 6px 1px 7px;
+ font:11px Cinzel;letter-spacing:.3px;color:#C8BBA0;text-shadow:0 1px 0 #000;background:linear-gradient(#ffffff0a,#0000)}
+.pn>.h::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#8F703A 18%,#8F703A 82%,transparent);opacity:.75}
+.pn.foco>.h::after{background:linear-gradient(90deg,transparent,#8F703A 12%,#C59A4E 50%,#8F703A 88%,transparent);opacity:1}
+.pn>.h .ic{width:9px;height:9px;flex:none}
+.los{width:6px;height:6px;transform:rotate(45deg);background:#8F703A;box-shadow:0 0 0 1px rgba(0,0,0,.5);flex:none;margin:0 1px}
+.pn.foco .los{background:#E2C383}
+.pn>.h .bt{margin-left:auto;display:flex;gap:3px;opacity:.28}
+.pn.foco>.h .bt{opacity:.75}
+.pn>.h .bt i{display:block;width:11px;height:11px;border:1px solid #6b7780;border-radius:1px;position:relative}
+.pn>.h .bt i.m::after{content:"";position:absolute;left:2px;right:2px;top:4px;height:1px;background:#aab}
+.pn>.h .bt i.x::after{content:"\00d7";position:absolute;left:1px;top:-3px;font:11px Verdana;color:#aab}
+.pn>.b{padding:5px 7px 7px}
+
+/* ---------- camada 2: poços ---------- */
+.poco{background:#07090b;box-shadow:inset 0 2px 3px rgba(0,0,0,.95),inset 0 0 0 1px #020304,0 1px 0 rgba(255,255,255,.06)}
+.slot{width:34px;height:34px;position:relative;display:inline-block;background:#080b0d url(t/containerslot.png) center/34px 34px;
+ box-shadow:inset 0 2px 3px rgba(0,0,0,.9),inset 0 0 0 1px #020304,0 1px 0 rgba(255,255,255,.07)}
+.slot img{position:absolute;left:1px;top:1px;width:32px;height:32px}
+.slot img.sil{opacity:.22;filter:grayscale(1)}
+.slot b{position:absolute;right:2px;bottom:1px;font:bold 9px Verdana;color:#e8e8e8;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.slot .k{position:absolute;left:2px;top:1px;font:9px Verdana;color:#9aa6ad;text-shadow:1px 1px #000}
+.grid{display:grid;gap:3px}
+
+/* linhas de skill */
+.row{display:flex;justify-content:space-between;line-height:14px;color:#b9c0c4}
+.row span:last-child{color:#e6e2d8}
+.prog{height:3px;margin:1px 0 4px;background:#07090b;box-shadow:inset 0 1px 1px #000}
+.prog i{display:block;height:100%;background:linear-gradient(#d9604c,#8e2a1d)}
+.prog.au i{background:linear-gradient(#e2c383,#8f703a)}
+.prog.ac i{background:linear-gradient(#6d8fc6,#3e5e8f)}
+.sep{height:1px;margin:5px 0;background:linear-gradient(90deg,transparent,#3a474f 20%,#3a474f 80%,transparent)}
+
+/* battle list */
+.bl{display:flex;align-items:center;gap:6px;height:24px;padding:0 4px;margin:0 -3px}
+.bl img{width:20px;height:20px}
+.bl .n{flex:1}
+.bl .hp{height:3px;margin-top:2px;background:#07090b}
+.bl .hp i{display:block;height:100%}
+.bl.sel{background:linear-gradient(90deg,#4E70A3cc,#3E5E8F66 70%,transparent);box-shadow:inset 2px 0 0 #E2C383}
+.bl.sel .n{color:#f3e9d2}
+
+/* ---------- mapa ---------- */
+.mapa{position:absolute;left:400px;top:56px;width:1760px;height:748px}
+.mapa .ouro{position:absolute;inset:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+ background:linear-gradient(#F0D28C,#C59A4E 55%,#7E5C24);filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
+.mapa .vao{position:absolute;inset:2px;background:#0A1628;clip-path:polygon(10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% calc(100% - 10.5px),calc(100% - 10.5px) 100%,10.5px 100%,0 calc(100% - 10.5px),0 10.5px)}
+.mapa .fil{position:absolute;inset:4px;background:#8F703A;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+.mapa .mundo{position:absolute;inset:5px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+ background:#000 url(world.png) center/cover;image-rendering:pixelated}
+.mapa .mundo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.mapa .lc{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#FFF1C8,#C59A4E 50%,#7E5C24);box-shadow:0 0 0 1px #000a}
+
+/* ---------- placa de status ---------- */
+.status{position:absolute;left:50%;top:8px;transform:translateX(-50%);margin-left:0;width:980px;height:40px;display:flex;align-items:center;justify-content:center;gap:0;z-index:5}
+.barra{position:relative;width:420px;height:22px;
+ clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+.barra.dir{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+.barra .aro{position:absolute;inset:0;background:linear-gradient(#C59A4E,#7E5C24)}
+.barra .po{position:absolute;inset:2px;background:#07090b;clip-path:inherit;box-shadow:inset 0 2px 3px #000}
+.barra .fi{position:absolute;top:2px;bottom:2px;left:2px}
+.barra.vida .fi{left:auto;right:2px;width:96%;background:linear-gradient(#ff6a55 0,#d1271b 35%,#8f1410 100%);box-shadow:inset 0 1px 0 #ffb3a8aa}
+.barra.mana .fi{left:2px;width:21%;background:linear-gradient(#8fa6ff 0,#3954e6 35%,#1b2a8f 100%);box-shadow:inset 0 1px 0 #c9d3ffaa}
+
+.barra .tx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 11px Verdana;color:#fff;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.medalhao{width:52px;height:52px;margin:0 -6px;position:relative;z-index:2;border-radius:50%;
+ background:radial-gradient(circle at 50% 38%,#2A333F,#10151C 70%);box-shadow:0 0 0 2px #7E5C24,0 0 0 3px #0A1628,0 0 0 4px #C59A4E,0 4px 10px #000;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;font:13px Cinzel;color:#E2C383;line-height:13px}
+.medalhao small{font:8px Verdana;color:#A9B4BC;letter-spacing:.5px}
+
+/* ---------- barra de ação ---------- */
+.acao{position:absolute;left:400px;top:814px;width:1760px;height:42px;display:flex;justify-content:center;gap:3px;align-items:center}
+.acao .grupo{display:flex;gap:3px;padding:3px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.05)}
+.acao .div{width:14px}
+
+/* ---------- console ---------- */
+.console{position:absolute;left:400px;top:864px;width:1760px;height:208px}
+.tabs{display:flex;gap:3px;height:22px;align-items:flex-end;padding-left:6px}
+.tab{height:21px;padding:0 14px;display:flex;align-items:center;gap:6px;font:11px Verdana;color:#C8BBA0;
+ background:linear-gradient(#4A433A,#332D27);box-shadow:inset 0 0 0 1px #8F7A5555,inset 0 1px 0 #ffffff14;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 4px)}
+.tab.on{background:linear-gradient(#4E70A3,#3E5E8F);color:#F3E9D2;box-shadow:inset 0 0 0 1px #8fb0e066,inset 0 1px 0 #ffffff30}
+.tab.on .los{background:#E2C383;width:5px;height:5px}
+.tab.novo{color:#F0D28C}
+.msgs{height:158px;padding:7px 10px;font:11px Verdana;line-height:15px;overflow:hidden;position:relative}
+.msgs p{white-space:nowrap}
+.y{color:#ffff00}.w{color:#e8e8e8}.g{color:#00f000}.lb{color:#9f9dfd}.o{color:#f6a731}.t{color:#7d8891}
+.entrada{height:24px;margin-top:3px;display:flex;gap:4px}
+.entrada .modo{width:58px;display:flex;align-items:center;justify-content:center;font:11px Verdana;color:#C8BBA0;background:linear-gradient(#4A433A,#332D27);box-shadow:inset 0 0 0 1px #8F7A5555}
+.entrada .campo{flex:1;padding:0 8px;display:flex;align-items:center;color:#7d8891}
+
+.duo{display:flex;gap:8px}.duo>.msgs{flex:1}
+.lado{width:520px;margin-top:-22px}.lado .tabs{padding-left:4px}
+.v-c .lado{display:none}
+/* minimapa */
+.mini{position:relative;height:150px;background:#000 url(minimap.png) center/cover;image-rendering:pixelated;box-shadow:inset 0 0 0 1px #000,inset 0 0 12px rgba(0,0,0,.8)}
+.rosa{position:absolute;right:5px;top:5px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#2A333F,#10151C);box-shadow:0 0 0 1px #7E5C24,0 0 0 2px #000,0 2px 5px #000;
+ display:flex;align-items:center;justify-content:center;font:9px Cinzel;color:#E2C383}
+.coord{display:flex;justify-content:space-between;margin-top:5px;color:#8b979e;font-size:10px}
+
+/* inventário */
+.inv{display:grid;grid-template-columns:34px 34px 34px;gap:4px;justify-content:start}
+.cap{display:flex;flex-direction:column;gap:4px;margin-left:8px}
+.mini-box{width:52px;height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:9px Verdana;color:#8b979e;line-height:10px}
+.mini-box b{color:#e6e2d8;font-size:10px}
+.modos{display:grid;grid-template-columns:20px 20px;gap:3px;margin-top:2px}
+.modos i{width:20px;height:20px;display:block;background:var(--s) 0 0;box-shadow:0 1px 2px #000}
+.modos i.on{background-position:0 -20px;box-shadow:0 0 0 1px #C59A4E,0 1px 2px #000}
+
+.vip{line-height:15px}
+.vip .on{color:#6CCB72}.vip .off{color:#b84a3e}
+.vip .on::before,.vip .off::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
+
+/* ============ VARIAÇÃO A — clássico polido ============ */
+.v-a #chassi::before,.v-a .emblema,.v-a .emblema2{display:none}
+.v-a #chassi{background:#11171a url(t/background_dark.png)}
+.v-a .pn{margin-bottom:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.6)}
+.v-a .pn>.h{font:bold 10px Verdana;letter-spacing:0;color:#C8BBA0}
+.v-a .mapa .ouro{background:#000;filter:none;clip-path:none}
+.v-a .mapa .vao,.v-a .mapa .lc{display:none}
+.v-a .mapa .fil{inset:1px;background:#2c383f;clip-path:none}
+.v-a .mapa .mundo{inset:2px;clip-path:none}
+.v-a .mapa{top:34px;height:770px}
+.v-a .status{width:1760px;left:400px;transform:none;top:8px;height:20px;gap:6px}
+.v-a .medalhao{display:none}
+.v-a .barra{width:877px;height:16px;clip-path:none}
+.v-a .barra .aro{background:#000}
+.v-a .barra .po{inset:1px;clip-path:none}
+.v-a .barra .fi{top:1px;bottom:1px}
+.v-a .tab{clip-path:none;background:linear-gradient(#2f3b43,#1d252a);box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #ffffff12}
+.v-a .tab.on{background:linear-gradient(#3f515b,#2c383f);box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #ffffff22}
+.v-a .tab .los{display:none}
+.v-a .acao .grupo{background:none;box-shadow:none;padding:0}
+
+/* ============ VARIAÇÃO C — imersiva ============ */
+.v-c .mapa{left:0;top:0;width:2560px;height:1080px}
+.v-c .mapa .ouro,.v-c .mapa .vao,.v-c .mapa .fil,.v-c .mapa .lc{display:none}
+.v-c .mapa .mundo{inset:0;clip-path:none}
+.v-c .mapa .mundo::after{box-shadow:inset 0 0 220px rgba(0,0,0,.85)}
+.v-c #chassi::before,.v-c .emblema,.v-c .emblema2{display:none}
+.v-c .pn{background:rgba(13,18,21,.86) url(t/pedra.png);background-blend-mode:multiply;background-color:rgba(18,24,28,.84);border-color:#000000aa}
+.v-c .col.e1{left:14px}.v-c .col.e2{left:204px}.v-c .col.d1{left:2362px}.v-c .col.d2{left:2172px}
+.v-c .col{top:14px}
+.v-c .console{left:400px;top:880px;width:1100px;height:186px}
+.v-c .console .msgs{height:136px;background:rgba(3,5,7,.62)}
+.v-c .acao{top:820px}
+.v-c .acao .grupo{background:rgba(0,0,0,.55)}
+.v-c .status{top:14px}
+.v-c .panel-only-b{display:none}
+
+
+/* ============ VARIAÇÃO D — B com as janelas lisas da C ============ */
+.v-d #chassi{background:#030405}
+.v-d #chassi::before{opacity:.07}
+.v-d #chassi::after{background:radial-gradient(ellipse at 50% 40%,transparent 60%,rgba(0,0,0,.6))}
+.v-d .emblema,.v-d .emblema2{opacity:.045}
+.v-d .pn{background:#0f1417;border-color:#000;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.075),inset 1px 0 0 rgba(255,255,255,.025),inset 0 -1px 0 rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.025)}
+.v-d .slot{background:#080b0d}
+.v-d .mini-box{background:#080b0d}
+.v-d .msgs{background:#07090b}
+.v-d.serifa .pn>.h{font:13px "Times New Roman",serif;letter-spacing:0}
+
+#nav{position:fixed;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:4px;z-index:99;font:12px Verdana}
+#nav a{padding:6px 12px;background:#222b;color:#ddd;text-decoration:none;border:1px solid #555}
+#nav a.on{background:#3E5E8F;color:#fff}
+.shot #nav{display:none}
+</style></head>
+<body class="v-b">
+<div id="nav"><a href="#a">A · Clássico polido</a><a href="#b">B · Camadas (recomendada)</a><a href="#c">C · Imersiva</a><a href="#d">D · B + janelas da C</a><a href="#dserif">D · título serifado</a></div>
+<div id="chassi"></div>
+<img class="emblema" src="t/logo.png"><img class="emblema2" src="t/logo.png">
+
+<!-- ================= MAPA ================= -->
+<div class="mapa"><div class="ouro"></div><div class="vao"></div><div class="fil"></div><div class="mundo"></div></div>
+
+<!-- ================= STATUS ================= -->
+<div class="status">
+  <div class="barra vida"><div class="aro"></div><div class="po"></div><div class="fi"></div><div class="tx">1230 / 1281</div></div>
+  <div class="medalhao">220<small>LEVEL</small></div>
+  <div class="barra mana dir"><div class="aro"></div><div class="po"></div><div class="fi"></div><div class="tx">1521 / 6750</div></div>
+</div>
+
+<!-- ================= BARRA DE AÇÃO ================= -->
+<div class="acao">
+ <div class="grupo" id="ab1"></div><div class="div"></div><div class="grupo" id="ab2"></div><div class="div"></div><div class="grupo" id="ab3"></div>
+</div>
+
+<!-- ================= CONSOLE ================= -->
+<div class="console">
+ <div class="tabs">
+  <div class="tab on"><span class="los"></span>Local Chat</div><div class="tab">Server Log</div><div class="tab novo">NPCs</div><div class="tab">Guild</div><div class="tab">Party</div>
+ </div>
+ <div class="duo"><div class="msgs poco">
+  <p class="w">12:30 Your last visit in Eldast: 07. Dec 2026 22:14:51.</p>
+  <p class="g">12:31 Loot of a dragon: 112 gold coins, a dragon ham, 3 burst arrows, a strong health potion.</p>
+  <p class="w">12:33 You advanced from Level 219 to Level 220.</p>
+  <p class="lb">12:34 Menino Ney: bora hunt amanhã cedo?</p>
+  <p class="o">12:35 Benjamin [140]: Hello, Hawke! Welcome to the post office!</p>
+  <p class="y">12:36 Benjamin: Hey, send a letter to your friend now and then. Keep in touch, you know.</p>
+  <p class="y">12:36 Hawke [220]: hi</p>
+  <p class="t">12:36 You see a mailbox.</p>
+ </div>
+ <div class="lado"><div class="tabs mini-t"><div class="tab on"><span class="los"></span>Loot</div><div class="tab">Server Log</div></div>
+ <div class="msgs poco">
+  <p class="g">12:31 a dragon: 112 gold coins, a dragon ham</p>
+  <p class="g">12:32 a dragon: 98 gold coins, 2 burst arrows</p>
+  <p class="g"><span style="color:#E2C383">12:33 a dragon lord: a royal helmet</span></p>
+  <p class="g">12:34 a dragon: 104 gold coins</p>
+  <p class="w">12:35 Using one of 240 great mana potions...</p>
+  <p class="w">12:35 You lose 212 hitpoints due to an attack by a dragon.</p>
+ </div></div></div>
+ <div class="entrada"><div class="modo">Say</div><div class="campo poco">Digite sua mensagem…</div></div>
+</div>
+
+<!-- ================= COLUNAS ESQUERDA ================= -->
+<div class="col e1" style="left:8px">
+ <div class="pn foco"><div class="h"><span class="los"></span>Skills<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="row"><span>Level</span><span>220</span></div><div class="prog"><i style="width:62%"></i></div>
+  <div class="row"><span>Experience</span><span>174,823,762</span></div>
+  <div class="row"><span>XP Gain Rate</span><span style="color:#6CCB72">5100%</span></div>
+  <div class="sep"></div>
+  <div class="row"><span>Hit Points</span><span>1,230</span></div>
+  <div class="row"><span>Mana</span><span>1,521</span></div>
+  <div class="row"><span>Soul Points</span><span>200</span></div>
+  <div class="row"><span>Capacity</span><span>1,413</span></div>
+  <div class="row"><span>Speed</span><span>329</span></div>
+  <div class="row"><span>Food</span><span>00:00:00</span></div>
+  <div class="row"><span>Stamina</span><span>42:00</span></div><div class="prog au"><i style="width:100%"></i></div>
+  <div class="row"><span>Offline Training</span><span>9:32</span></div><div class="prog"><i style="width:79%"></i></div>
+  <div class="sep"></div>
+  <div class="row"><span>Magic Level</span><span>83</span></div><div class="prog ac"><i style="width:40%"></i></div>
+  <div class="row"><span>Fist Fighting</span><span>10</span></div><div class="prog"><i style="width:8%"></i></div>
+  <div class="row"><span>Club Fighting</span><span>10</span></div><div class="prog"><i style="width:3%"></i></div>
+  <div class="row"><span>Sword Fighting</span><span>10</span></div><div class="prog"><i style="width:12%"></i></div>
+  <div class="row"><span>Axe Fighting</span><span>10</span></div><div class="prog"><i style="width:5%"></i></div>
+  <div class="row"><span>Distance Fighting</span><span>10</span></div><div class="prog"><i style="width:2%"></i></div>
+  <div class="row"><span>Shielding</span><span>29</span></div><div class="prog"><i style="width:55%"></i></div>
+  <div class="row"><span>Fishing</span><span>10</span></div><div class="prog"><i style="width:0%"></i></div>
+ </div></div>
+</div>
+<div class="col e2" style="left:198px">
+ <div class="pn"><div class="h"><span class="los"></span>Hunting Analyser<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="row"><span>Session</span><span>00:42h</span></div>
+  <div class="row"><span>XP Gain</span><span>1,726k</span></div>
+  <div class="row"><span>XP / h</span><span>2,465k</span></div>
+  <div class="sep"></div>
+  <div class="row"><span>Loot</span><span style="color:#E2C383">184,300</span></div>
+  <div class="row"><span>Supplies</span><span style="color:#d9604c">-62,110</span></div>
+  <div class="row"><span>Balance</span><span style="color:#6CCB72">+122,190</span></div>
+  <div class="sep"></div>
+  <div class="row"><span>Damage / h</span><span>3,104k</span></div>
+  <div class="row"><span>Healing / h</span><span>612k</span></div>
+ </div></div>
+ <div class="pn"><div class="h"><span class="los"></span>Loot Analyser<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="grid" style="grid-template-columns:repeat(4,34px);gap:4px" id="loot"></div>
+  <div class="row" style="margin-top:6px"><span>Per Hour</span><span style="color:#E2C383">263k</span></div>
+ </div></div>
+</div>
+
+<!-- ================= COLUNAS DIREITA ================= -->
+<div class="col d1" style="left:2368px">
+ <div class="pn"><div class="h"><span class="los"></span>Map View<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="mini"><div class="rosa">N</div></div>
+  <div class="coord"><span>Thais</span><span>32369, 32241, 7</span></div>
+ </div></div>
+ <div class="pn"><div class="h"><span class="los"></span>Equipment<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b" style="display:flex">
+  <div class="inv" id="inv"></div>
+  <div class="cap">
+   <div class="mini-box poco">Soul<b>200</b></div>
+   <div class="mini-box poco">Cap<b>1413</b></div>
+   <div class="modos"><i class="on" style="--s:url(t/fightoffensive.png)"></i><i style="--s:url(t/chasemode.png)"></i><i style="--s:url(t/fightbalanced.png)"></i><i style="--s:url(t/safefight.png)"></i><i style="--s:url(t/fightdefensive.png)"></i><i style="--s:url(t/mount.png)"></i></div>
+  </div>
+ </div></div>
+ <div class="pn"><div class="h"><span class="los"></span>VIP<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b vip">
+  <div class="on">Menino Ney</div><div class="on">Iolanda</div><div class="off">Teniogo</div><div class="on">Rabe</div><div class="off">Kotoko</div><div class="off">Cutter Slade</div>
+ </div></div>
+</div>
+<div class="col d2" style="left:2178px">
+ <div class="pn"><div class="h"><span class="los"></span>Battle List<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b" id="battle"></div></div>
+ <div class="pn foco"><div class="h"><img class="ic" src="i/9602.png" style="width:14px;height:14px">Orange Backpack<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="grid" style="grid-template-columns:repeat(4,34px);gap:4px" id="bp1"></div></div></div>
+ <div class="pn"><div class="h"><img class="ic" src="i/2854.png" style="width:14px;height:14px">Backpack<span class="bt"><i class="m"></i><i class="x"></i></span></div><div class="b">
+  <div class="grid" style="grid-template-columns:repeat(4,34px);gap:4px" id="bp2"></div></div></div>
+</div>
+
+<script>
+const S=(id,n,k)=>`<div class="slot">${id?`<img src="i/${id}.png">`:''}${k?`<span class="k">${k}</span>`:''}${n?`<b>${n}</b>`:''}</div>`;
+const fill=(el,arr)=>document.getElementById(el).innerHTML=arr.map(a=>S(...a)).join('');
+fill('ab1',[[3155,'312','1'],[3161,'87','2'],[7643,'95','3'],[238,'240','4'],[239,'40','5'],[0,0,'6'],[0,0,'7'],[0,0,'8']]);
+fill('ab2',[[3098,0,'F1'],[3081,'5','F2'],[3003,0,'F3'],[3457,0,'F4'],[0,0,'F5'],[0,0,'F6']]);
+fill('ab3',[[0,0,'Q'],[0,0,'E'],[0,0,'R'],[0,0,'T'],[0,0,'G'],[0,0,'Z']]);
+fill('loot',[[3035,'100'],[3043,'4'],[3366],[3387],[3031,'84'],[3725,'6'],[0],[0]]);
+fill('bp1',[[2854],[9602],[3155,'100'],[3155,'100'],[3161,'95'],[7643,'100'],[238,'100'],[238,'97'],[3043,'12'],[3035,'64'],[0],[0]]);
+fill('bp2',[[3288],[3725,'27'],[0],[0]]);
+const inv=[['neck',3081],['head',3387],['back',9602],['left_hand',3288],['torso',3366],['right_hand',3414],['finger',3098],['legs',3364],['hip',0],['',null],['feet',3079],['',null]];
+document.getElementById('inv').innerHTML=inv.map(([s,id])=>id===null?'<div></div>':`<div class="slot">${id?`<img src="i/${id}.png">`:`<img class="sil" src="t/inventory_${s}.png">`}</div>`).join('');
+const bl=[['Dragon Lord',82,'#00BC00',1,39],['Dragon',46,'#A1A100',0,34],['Dragon',100,'#00BC00',0,34],['Benjamin',100,'#00BC00',0,128]];
+document.getElementById('battle').innerHTML=bl.map(([n,p,c,s,o])=>`<div class="bl ${s?'sel':''}"><span class="slot" style="width:22px;height:22px;flex:none"><img src="i/o${o}.png" style="width:20px;height:20px;left:1px;top:1px;object-fit:cover;object-position:100% 100%"></span><div class="n">${n}<div class="hp"><i style="width:${p}%;background:${c}"></i></div></div></div>`).join('');
+function v(){const h=(location.hash||'#b').slice(1);document.body.className='v-'+h[0]+(h.includes('shot')?' shot':'')+(h.includes('serif')?' serifa':'');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash.slice(1)==h.replace('shot','')))}
+addEventListener('hashchange',v);v();
+</script>
+</body></html>
